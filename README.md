@@ -1,120 +1,32 @@
-# 🚀 3D Interactive Developer Portfolio
+# Harsh Tyagi, portfolio
 
-> **Modern. Immersive. Conversion‑driven.**
-> A high‑impact personal portfolio built with **React 19 + Vite**, designed to showcase real engineering depth—not boilerplate.
+Live at [3d-portfolios.netlify.app](https://3d-portfolios.netlify.app/).
 
----
+The site is one continuous walk through a 3D world. The name is a settlement of letter-shaped buildings, and every section is another room with its own colour, light and architecture. Move the cursor (or press and hold the button) and the scene turns back into its line drawing.
 
-## ✨ Executive Summary
-
-This portfolio is a **production‑grade front end** engineered for speed, storytelling, and credibility. It blends **3D visuals, GSAP‑powered motion, and responsive UX** to present skills, projects, and outcomes in a way recruiters and clients actually remember.
-
-**Outcome:** fast load times, smooth interactions, and a premium brand signal.
-
----
-
-## 🧠 Tech Stack 
-
-* **React 19** – Modern component architecture
-* **Vite** – Lightning‑fast dev & build pipeline
-* **Tailwind CSS** – Utility‑first, scalable styling
-* **GSAP** – High‑performance animations & transitions
-* **Three.js / 3D Assets** – Immersive visual experience
-* **ESLint** – Enforced code quality
-
----
-
-## 🎯 Key Features
-
-* ⚡ **Ultra‑fast performance** (Vite + optimized assets)
-* 🎥 **GSAP animations** for cinematic transitions
-* 🧊 **3D interactive elements** (no gimmicks, real value)
-* 📱 **Fully responsive** across devices
-* 🧭 **Smooth scrolling & section snapping**
-* 🧩 **Component‑driven architecture**
-* 🛠️ **Production‑ready codebase**
-
----
-
-## 📸 Preview
-
-> Live demo visuals and screenshots go here.
-> *(Drop a deployed URL for maximum impact.)*
-
----
-
-## 🗂️ Project Structure
+## Run it
 
 ```bash
-portfolio/
-├── public/              # Static assets
-├── src/
-│   ├── components/      # Reusable UI blocks
-│   ├── sections/        # Page sections (Hero, About, Work)
-│   ├── animations/      # GSAP timelines & helpers
-│   ├── styles/          # Global & Tailwind styles
-│   └── main.jsx
-├── index.html
-├── tailwind.config.cjs
-├── vite.config.js
-└── package.json
+npm ci
+npm run dev       # http://localhost:5173
+npm run build     # output in dist/
+npm run lint
 ```
 
----
+The contact form uses two Netlify functions in `netlify/functions`. They need `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `ADMIN_EMAIL` and `GITHUB_TOKEN`, set in Netlify. `server/` runs the same endpoints locally on port 3008.
 
-## ⚙️ Getting Started
+## Where things are
 
-```bash
-# Install dependencies
-npm install
+| Path | What it holds |
+| --- | --- |
+| `src/data/portfolio.js` | All the content. Edit text, projects and links here. |
+| `src/sections/`, `src/components/` | Markup for each section and the interface |
+| `src/styles/` | `base.css` has the type, spacing and colour tokens, `scenes.css` the layouts |
+| `src/experience/` | Smooth scroll, section tracking and GSAP type motion |
+| `src/world/shots.js` | The shot list: where the camera is at each point of the scroll |
+| `src/world/envs.js` | Colour and light for each room. Keep `base.css` in step with it. |
+| `src/world/materials.js` | The shared surface shader, including the drawing effect |
+| `src/world/sets/` | One file per 3D set |
+| `scripts/build-glyphs.py` | Regenerates the letter shapes from the Archivo font |
 
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-```
-
----
-
-## 🧩 ESLint & Code Quality
-
-This project ships with **strict ESLint rules** to enforce clean, maintainable code.
-Scaling this into a larger product? TypeScript integration is plug‑and‑play.
-
----
-
-## 📈 Performance Philosophy
-
-* Minimal runtime overhead
-* GPU‑friendly animations
-* Zero unnecessary re‑renders
-* Optimized bundle splitting
-
-**Translation:** smooth UX even on mid‑tier devices.
-
----
-
-## 👨‍💻 About the Developer
-
-**Modern Full‑Stack Developer (MERN) + AI** with **1+ years of experience** and **10+ production projects delivered**. Strong bias toward **clean architecture, performance, and UI/UX that converts**.
-
-💼 **Open for freelance & full‑time opportunities**
-
----
-
-## 📬 Contact
-
-* GitHub: [@Harshit2539](https://github.com/Harshit2539)
-* Portfolio: *Add deployed link here*
-* Email: *Add professional email here*
-
----
-
-## 📜 License
-
-MIT — use it, fork it, improve it.
-
----
-
-
+Built with React, Vite, Three.js, GSAP and Lenis. Archivo is used under the SIL Open Font License.

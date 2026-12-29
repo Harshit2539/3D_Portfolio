@@ -1,0 +1,119 @@
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --lamp: #ffc22e;
+  --ink: #fdf0d8;
+  --fog: #2f6b70;
+  --gut: clamp(20px, 3.4vw, 64px);
+  --t-display: clamp(3.4rem, 10.5vw, 12rem);
+  --t-title: clamp(2rem, 3.6vw, 4rem);
+  --t-lead: clamp(1.15rem, 1.55vw, 1.65rem);
+  --t-body: clamp(1rem, 1.05vw, 1.2rem);
+  --t-small: 0.9375rem;
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 28px;
+  --s4: 48px;
+  --s5: 88px;
+  --s6: 160px;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: only light;
+}
+
+/* Interface colour per room. Mirrors world/envs.js. */
+[data-scene='hero'] { --ink: #fdf0d8; --fog: #2f6b70; }
+[data-scene='about'] { --ink: #fff4de; --fog: #4b4334; }
+[data-scene='skills'] { --ink: #ffe6d4; --fog: #7c2b1f; }
+[data-scene='takeoff'] { --ink: #dff1ec; --fog: #0f3440; }
+[data-scene='campus'] { --ink: #3a1a04; --fog: #eeb13c; }
+[data-scene='archive'] { --ink: #16181a; --fog: #e9e7df; }
+[data-scene='attendance'] { --ink: #eaf0ff; --fog: #1c3a94; }
+[data-scene='district'] { --ink: #e3f0e4; --fog: #0e211c; }
+[data-scene='journey'], [data-scene='credentials'] { --ink: #33110d; --fog: #a8d3dd; }
+[data-scene='field'] { --ink: #0d2b22; --fog: #b4d8c6; }
+[data-scene='contact'] { --ink: #f6efdd; --fog: #1d4650; }
+[data-scene='footer'] { --ink: #f6efdd; --fog: #12363f; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--fog); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0;
+  font: 420 var(--t-body) / 1.5 Archivo, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; text-wrap: balance; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+[tabindex='-1']:focus { outline: none; }
+::selection { background: var(--lamp); color: #10272c; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 10px 16px; background: var(--lamp); color: #10272c; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.arrow { width: 0.72em; height: 0.72em; margin-left: 0.35em; fill: none; stroke: currentColor; stroke-width: 2.4; transition: transform 0.5s var(--out); }
+a:hover .arrow { transform: translate(0.18em, -0.18em); }
+
+.world { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: -1; }
+.no-gl .world { display: none; }
+
+/* Navigation */
+.nav {
+  position: fixed; z-index: 20; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding: clamp(14px, 1.8vw, 28px) var(--gut); color: var(--ink); transition: color 0.5s; pointer-events: none;
+}
+.nav::before { content: ''; position: absolute; inset: 0 0 -24px; z-index: -1; background: linear-gradient(var(--fog) 55%, transparent); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+[data-scene='credentials'] .nav::before { background: linear-gradient(#5fa6bd 55%, transparent); }
+[data-scene='about'] .nav::before { background: linear-gradient(rgb(38 30 22 / 0.75), transparent); }
+[data-scene='about'] .nav::before, [data-scene='credentials'] .nav::before, [data-scene='contact'] .nav::before { opacity: 1; }
+.nav > * { pointer-events: auto; }
+.mark { font-weight: 800; font-size: 1.06rem; font-stretch: 112%; text-decoration: none; letter-spacing: -0.01em; padding: 10px 0; }
+.nav nav { display: flex; gap: clamp(16px, 2.1vw, 38px); }
+.nav nav a { text-decoration: none; font-weight: 560; font-size: var(--t-small); padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 2px no-repeat; transition: background-size 0.5s var(--out); }
+.nav nav a:hover, .nav nav a[aria-current] { background-size: 100% 2px; }
+.menu { display: none; }
+
+/* Press and hold */
+.hold {
+  position: fixed; z-index: 15; right: var(--gut); bottom: clamp(18px, 2.4vw, 36px); display: flex; align-items: center; gap: 10px; min-height: 44px;
+  color: var(--ink); font-weight: 560; font-size: var(--t-small); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: color 0.5s, opacity 0.4s, visibility 0.4s;
+}
+.hold svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform 0.5s var(--out); }
+.hold:hover svg { transform: scale(1.18); }
+.hold[aria-pressed='true'] svg { transform: scale(0.72); }
+[data-scene='contact'] .hold, [data-scene='footer'] .hold, [data-scene='credentials'] .hold, .no-gl .hold { opacity: 0 !important; visibility: hidden; }
+
+/* Buttons are plain slabs with a lit edge: the light slides across on hover. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; font-weight: 640; font-size: 1rem; text-decoration: none;
+  color: var(--ink); box-shadow: inset 0 0 0 2px currentColor;
+  background: linear-gradient(var(--lamp), var(--lamp)) 0 100% / 100% 0 no-repeat; transition: background-size 0.45s var(--out), color 0.25s;
+}
+.btn:hover:not(:disabled) { background-size: 100% 100%; color: #10272c; }
+.btn.solid { background-color: var(--lamp); color: #10272c; box-shadow: none; background-image: linear-gradient(#fff4de, #fff4de); }
+.btn:active:not(:disabled) { transform: translateY(2px); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+
+@media (max-width: 860px) {
+  .menu { display: block; position: relative; z-index: 2; min-height: 44px; min-width: 60px; text-align: right; font-weight: 640; }
+  .mark { position: relative; z-index: 2; }
+  .nav nav {
+    position: fixed; inset: 0; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 90px var(--gut) 40px; background: var(--fog);
+    clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.7s var(--out), visibility 0s 0.7s;
+  }
+  .is-open nav { clip-path: inset(0); visibility: visible; transition: clip-path 0.7s var(--out), visibility 0s; }
+  .nav nav a { font-size: clamp(2.4rem, 12vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; padding: 4px 0; align-self: flex-start; }
+}

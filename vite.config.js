@@ -14,6 +14,8 @@ export default defineConfig({
     }
   },
   build: {
+    // three.js is one lazy chunk, loaded after the page is readable.
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         entryFileNames: 'assets/[name]-[hash].js',
